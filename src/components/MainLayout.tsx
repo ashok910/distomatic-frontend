@@ -1720,6 +1720,13 @@ export default function MainLayout() {
     localStorage.removeItem("user")
     localStorage.removeItem("role")
     localStorage.removeItem("permissions")
+    // BUG FIX: without this, BrandGate saw a stale currentBrandId
+    // from the PREVIOUS session and skipped the picker entirely on
+    // the next login -- someone logging in as a different user (or
+    // just logging back in) would silently inherit whatever brand
+    // the last session happened to leave selected.
+    localStorage.removeItem("currentBrandId")
+    localStorage.removeItem("currentBrandName")
 
     navigate("/login")
 
