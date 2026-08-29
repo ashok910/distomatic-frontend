@@ -18,15 +18,25 @@ export default function BrandSwitcher() {
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const id = e.target.value
+
+    // BUG FIX: "All brands" (empty value) used to silently do nothing
+    // here -- brands.find() found no match for "", and the function
+    // returned early without ever clearing the selection. This is
+    // what made switching back to the unfiltered main dashboard look
+    // impossible once any brand had been picked.
+    if (id === "") {
+      localStorage.removeItem("currentBrandId")
+      localStorage.removeItem("currentBrandName")
+      setCurrentId("")
+      window.location.href = "/dashboard"
+      return
+    }
+
     const brand = brands.find((b) => String(b.id) === id)
     if (!brand) return
     localStorage.setItem("currentBrandId", id)
     localStorage.setItem("currentBrandName", brand.name)
     setCurrentId(id)
-    // Full reload, not a client-side navigate -- every already-loaded
-    // page's data needs to be refetched under the new brand filter,
-    // and a reload is the simplest way to guarantee nothing shows
-    // stale data from the previous brand.
     window.location.href = "/dashboard"
   }
 
@@ -36,7 +46,11 @@ export default function BrandSwitcher() {
       onChange={handleChange}
       className="text-sm border rounded-lg px-2 py-1 bg-white"
     >
-      {!currentId && <option value="">All brands</option>}
+      {/* BUG FIX: this was conditional on !currentId, so it vanished
+          from the list the moment any brand was selected -- there was
+          genuinely no way back to it from the dropdown at all. Always
+          present now. */}
+      <option value="">All brands</option>
       {brands.map((b) => (
         <option key={b.id} value={b.id}>{b.name}</option>
       ))}
