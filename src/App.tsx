@@ -583,12 +583,8 @@ import GSTR1Report from "./pages/Reports/GSTR1Report"
 import ProfitLossReport from "./pages/Reports/ProfitLossReport"
 import GSTR1HSNReport from "./pages/Reports/GSTR1HSNReport";
 import GSTR2Report from "./pages/Reports/GSTR2Report";
-import GSTR3BPage from "./pages/GstCompliance/GSTR3BPage";
-import GSTFilingPage from "./pages/GstCompliance/GSTFilingPage";
-import GSTR2BReconciliationPage from "./pages/GstCompliance/GSTR2BReconciliationPage";
-import GstSettingsPage from "./pages/GstCompliance/GstSettingsPage";
-import GstRateChangesPage from "./pages/GstCompliance/GstRateChangesPage";
-import SalesPurchasesReport from "./pages/Reports/SalesPurchasesReport";
+import BrandPickerPage from "./pages/BrandPickerPage";
+import BrandGate from "./components/BrandGate";
 import OutstandingBillwiseReport from "./pages/Reports/OutstandingBillwiseReport";
 
 import CustomerPurchasePatternReport from "./pages/Reports/CustomerPurchasePatternReport";
@@ -639,6 +635,7 @@ function App() {
         }}
       />
 
+      <BrandGate>
       <Routes>
 
         {/* PUBLIC */}
@@ -646,6 +643,11 @@ function App() {
         <Route
           path="/login"
           element={<LoginPage />}
+        />
+
+        <Route
+          path="/brand-picker"
+          element={<BrandPickerPage />}
         />
 
         <Route
@@ -1079,36 +1081,6 @@ function App() {
           />
 
           <Route
-            path="/gst-compliance/gstr3b"
-            element={<GSTR3BPage />}
-          />
-
-          <Route
-            path="/gst-compliance/filing"
-            element={<GSTFilingPage />}
-          />
-
-          <Route
-            path="/gst-compliance/reconciliation"
-            element={<GSTR2BReconciliationPage />}
-          />
-
-          <Route
-            path="/gst-compliance/settings"
-            element={<GstSettingsPage />}
-          />
-
-          <Route
-            path="/gst-compliance/rate-changes"
-            element={<GstRateChangesPage />}
-          />
-
-          <Route
-            path="/reports/sales-purchases"
-            element={<SalesPurchasesReport />}
-          />
-
-          <Route
             path="/reports/profit-loss-report"
             element={<ProfitLossReport />}
           />
@@ -1205,6 +1177,7 @@ function App() {
         </Route>
 
       </Routes>
+      </BrandGate>
 
     </BrowserRouter>
   )

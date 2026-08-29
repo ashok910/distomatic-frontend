@@ -200,6 +200,20 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    // Brand-scoped workspaces (Phase 3): once a brand is selected,
+    // every request carries it so the backend can filter to just
+    // that brand's data. See app/brands/dependencies.py's docstring
+    // on the backend for why this is a plain header, not baked into
+    // the JWT -- switching brands needs no new token, just a
+    // different header on the next request. Absent entirely (not
+    // even sent) until a brand has actually been picked, matching
+    // the backend's "None = no filter" default.
+    const brandId = localStorage.getItem("currentBrandId");
+    if (brandId) {
+      config.headers = config.headers || {};
+      config.headers["X-Brand-Id"] = brandId;
+    }
+
     return config;
   },
   (error) => Promise.reject(error)

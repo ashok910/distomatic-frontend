@@ -1166,6 +1166,7 @@ import {
 } from "lucide-react"
 
 import { hasPermission } from "../auth/permissions"
+import BrandSwitcher from "./BrandSwitcher"
 
 
 // =====================================================
@@ -1858,6 +1859,8 @@ export default function MainLayout() {
 
           </div>
 
+
+          <BrandSwitcher />
 
           <button
             onClick={handleLogout}
