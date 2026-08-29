@@ -1,0 +1,22 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* FORCE SUPerset embedded dashboard to use full width */
+.superset-dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  iframe {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
